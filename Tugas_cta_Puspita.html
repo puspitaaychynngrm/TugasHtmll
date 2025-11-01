@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PUSPITA STORE - Fashion Elegan &amp; Natural</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a574' fill-opacity='0.1'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .shimmer {
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% -200%; }
+            100% { background-position: 200% 200%; }
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 69, 19, 0.15);
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="font-inter text-amber-900 bg-stone-50 leaf-pattern"><!-- Header -->
+  <header class="bg-white shadow-lg sticky top-0 z-50">
+   <div class="container mx-auto px-4 py-4">
+    <div class="flex items-center justify-between"><!-- Logo -->
+     <div class="flex items-center space-x-3">
+      <div class="w-12 h-12 bg-gradient-to-br from-amber-600 to-amber-800 rounded-full flex items-center justify-center">
+       <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+       </svg>
+      </div>
+      <h1 id="store-name" class="font-playfair text-2xl font-bold text-amber-800">PUSPITA STORE</h1>
+     </div><!-- Desktop Navigation -->
+     <nav class="hidden md:flex items-center space-x-8"><a href="#home" class="text-amber-700 hover:text-amber-900 font-medium transition-colors">Home</a> <a href="#about" class="text-amber-700 hover:text-amber-900 font-medium transition-colors">About</a> <a href="#testimonial" class="text-amber-700 hover:text-amber-900 font-medium transition-colors">Testimoni</a> <a href="#contact" class="text-amber-700 hover:text-amber-900 font-medium transition-colors">Contact</a> <a href="https://wa.me/6282257995188" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-amber-600 to-amber-700 text-white px-6 py-2 rounded-full hover:from-amber-700 hover:to-amber-800 transition-all duration-300 shimmer"> 🛒 Shop Now </a>
+     </nav><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="md:hidden text-amber-800">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="mobile-menu fixed inset-y-0 left-0 w-64 bg-white shadow-xl z-50 md:hidden">
+    <div class="p-6">
+     <div class="flex items-center justify-between mb-8">
+      <h2 class="font-playfair text-xl font-bold text-amber-800">Menu</h2><button id="close-menu" class="text-amber-800">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <nav class="space-y-4"><a href="#home" class="block text-amber-700 hover:text-amber-900 font-medium py-2">Home</a> <a href="#about" class="block text-amber-700 hover:text-amber-900 font-medium py-2">About</a> <a href="#testimonial" class="block text-amber-700 hover:text-amber-900 font-medium py-2">Testimoni</a> <a href="#contact" class="block text-amber-700 hover:text-amber-900 font-medium py-2">Contact</a> <a href="https://wa.me/6282257995188" target="_blank" rel="noopener noreferrer" class="block bg-gradient-to-r from-amber-600 to-amber-700 text-white px-4 py-3 rounded-full text-center mt-6"> 🛒 Shop Now </a>
+     </nav>
+    </div>
+   </div>
+  </header>
+  <main><!-- Hero Section -->
+   <section id="home" class="relative bg-gradient-to-br from-stone-100 to-amber-50 py-20">
+    <div class="container mx-auto px-4">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+       <h2 id="hero-tagline" class="font-playfair text-4xl md:text-5xl font-bold text-amber-900 leading-tight">Harga Ekonomis Kualitas Luar Biasa</h2>
+       <p class="text-lg text-amber-700 leading-relaxed">Koleksi pakaian elegan dan natural untuk wanita modern. Temukan gaya feminim yang profesional dengan kualitas premium.</p><a id="cta-button" href="https://wa.me/6282257995188" target="_blank" rel="noopener noreferrer" class="inline-block bg-gradient-to-r from-amber-600 to-amber-700 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-amber-700 hover:to-amber-800 transition-all duration-300 shimmer"> Belanja Sekarang </a>
+      </div>
+      <div class="relative">
+       <div class="bg-gradient-to-br from-amber-200 to-amber-300 rounded-3xl p-8 relative overflow-hidden">
+        <div class="absolute inset-0 shimmer opacity-30"></div>
+        <div class="relative z-10 text-center">
+         <div class="w-48 h-64 mx-auto bg-gradient-to-b from-amber-100 to-stone-200 rounded-2xl flex items-center justify-center mb-4">
+          <img src="mentahhangambr/logoooo.jpg" alt="Deskripsi ikon" class="w-200 h-200">
+         </div>
+         <p class="text-amber-800 font-medium">Logo Toko</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Promo Section -->
+   <section class="py-16 bg-gradient-to-r from-rose-400 to-pink-500 text-white">
+    <div class="container mx-auto px-4 text-center">
+     <div class="bg-white bg-opacity-20 rounded-3xl p-8 max-w-md mx-auto backdrop-blur-sm">
+      <h3 id="promo-text" class="font-playfair text-4xl font-bold mb-4">Sale 25%</h3>
+      <p class="text-lg mb-6">Diskon spesial untuk semua koleksi terbaru!</p><a href="https://wa.me/6282257995188" target="_blank" rel="noopener noreferrer" class="bg-white text-rose-500 px-6 py-3 rounded-full font-semibold hover:bg-stone-100 transition-colors"> Dapatkan Sekarang </a>
+     </div>
+    </div>
+   </section><!-- Featured Products -->
+   <section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+     <div class="text-center mb-16">
+      <h3 class="font-playfair text-3xl font-bold text-amber-900 mb-4">Produk Unggulan</h3>
+      <p class="text-amber-700 text-lg">Koleksi terbaik pilihan pelanggan</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"><!-- Product 1 -->
+      <div class="product-card bg-stone-50 rounded-2xl overflow-hidden shadow-lg">
+       <div class="h-64 bg-gradient-to-br from-amber-100 to-stone-200 flex items-center justify-center">
+        <img src="mentahhangambr/bluse elegan.jpeg" alt="Deskripsi ikon" class="w-200 h-200">
+       </div>
+       <div class="p-6">
+        <h4 class="font-playfair text-xl font-semibold text-amber-900 mb-2">Blouse Elegan</h4>
+        <p class="text-amber-700 mb-4">Rp 185.000</p><button onclick="window.open('https://wa.me/6282257995188?text=Halo, saya tertarik dengan Blouse Elegan', '_blank')" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Tambah ke Keranjang </button>
+       </div>
+      </div><!-- Product 2 -->
+      <div class="product-card bg-stone-50 rounded-2xl overflow-hidden shadow-lg">
+       <div class="h-64 bg-gradient-to-br from-stone-100 to-amber-200 flex items-center justify-center">
+        <img src="mentahhangambr/gamisss.jpeg" alt="Deskripsi ikon" class="w-200 h-200">
+       </div>
+       <div class="p-6">
+        <h4 class="font-playfair text-xl font-semibold text-amber-900 mb-2">Gamis Premium</h4>
+        <p class="text-amber-700 mb-4">Rp 275.000</p><button onclick="window.open('https://wa.me/6282257995188?text=Halo, saya tertarik dengan Gamis Premium', '_blank')" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Tambah ke Keranjang </button>
+       </div>
+      </div><!-- Product 3 -->
+      <div class="product-card bg-stone-50 rounded-2xl overflow-hidden shadow-lg">
+       <div class="h-64 bg-gradient-to-br from-amber-200 to-stone-100 flex items-center justify-center">
+        <img src="mentahhangambr/CELANA KULOTT.jpeg" alt="Deskripsi ikon" class="w-200 h-200">
+       </div>
+       <div class="p-6">
+        <h4 class="font-playfair text-xl font-semibold text-amber-900 mb-2">Celana Kulot</h4>
+        <p class="text-amber-700 mb-4">Rp 165.000</p><button onclick="window.open('https://wa.me/6282257995188?text=Halo, saya tertarik dengan Celana Kulot', '_blank')" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Tambah ke Keranjang </button>
+       </div>
+      </div><!-- Product 4 -->
+      <div class="product-card bg-stone-50 rounded-2xl overflow-hidden shadow-lg">
+       <div class="h-64 bg-gradient-to-br from-stone-200 to-amber-100 flex items-center justify-center">
+        <img src="mentahhangambr/outer cardigAN.jpg" alt="Deskripsi ikon" class="w-200 h-200">
+       </div>
+       <div class="p-6">
+        <h4 class="font-playfair text-xl font-semibold text-amber-900 mb-2">Outer Cardigan</h4>
+        <p class="text-amber-700 mb-4">Rp 195.000</p><button onclick="window.open('https://wa.me/6282257995188?text=Halo, saya tertarik dengan Outer Cardigan', '_blank')" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Tambah ke Keranjang </button>
+       </div>
+      </div><!-- Product 5 -->
+      <div class="product-card bg-stone-50 rounded-2xl overflow-hidden shadow-lg">
+       <div class="h-64 bg-gradient-to-br from-amber-100 to-stone-100 flex items-center justify-center">
+        <img src="mentahhangambr/kaftan casual.jpeg" alt="Deskripsi ikon" class="w-200 h-200">
+       </div>
+       <div class="p-6">
+        <h4 class="font-playfair text-xl font-semibold text-amber-900 mb-2">Kaftan Casual</h4>
+        <p class="text-amber-700 mb-4">Rp 225.000</p><button onclick="window.open('https://wa.me/6282257995188?text=Halo, saya tertarik dengan Kaftan Casual', '_blank')" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Tambah ke Keranjang </button>
+       </div>
+      </div><!-- Product 6 -->
+      <div class="product-card bg-stone-50 rounded-2xl overflow-hidden shadow-lg">
+       <div class="h-64 bg-gradient-to-br from-stone-100 to-amber-100 flex items-center justify-center">
+        <img src="mentahhangambr/kemeja.jpeg" alt="Deskripsi ikon" class="w-200 h-200">
+       </div>
+       <div class="p-6">
+        <h4 class="font-playfair text-xl font-semibold text-amber-900 mb-2">Kemeja Formal</h4>
+        <p class="text-amber-700 mb-4">Rp 155.000</p><button onclick="window.open('https://wa.me/6282257995188?text=Halo, saya tertarik dengan Kemeja Formal', '_blank')" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Tambah ke Keranjang </button>
+       </div>
+      </div><!-- Product 7 -->
+      <div class="product-card bg-stone-50 rounded-2xl overflow-hidden shadow-lg">
+       <div class="h-64 bg-gradient-to-br from-amber-200 to-stone-200 flex items-center justify-center">
+        <img src="mentahhangambr/atasan casual.jpeg" alt="Deskripsi ikon" class="w-200 h-200">
+       </div>
+       <div class="p-6">
+        <h4 class="font-playfair text-xl font-semibold text-amber-900 mb-2">Atasan Casual</h4>
+        <p class="text-amber-700 mb-4">Rp 125.000</p><button onclick="window.open('https://wa.me/6282257995188?text=Halo, saya tertarik dengan Atasan Casual', '_blank')" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Tambah ke Keranjang </button>
+       </div>
+      </div><!-- Product 8 -->
+      <div class="product-card bg-stone-50 rounded-2xl overflow-hidden shadow-lg">
+       <div class="h-64 bg-gradient-to-br from-stone-200 to-amber-200 flex items-center justify-center">
+        <img src="mentahhangambr/celpen.jpeg" alt="Deskripsi ikon" class="w-200 h-200">
+       </div>
+       <div class="p-6">
+        <h4 class="font-playfair text-xl font-semibold text-amber-900 mb-2">Celana Pendek</h4>
+        <p class="text-amber-700 mb-4">Rp 135.000</p><button onclick="window.open('https://wa.me/6282257995188?text=Halo, saya tertarik dengan Celana Pendek', '_blank')" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Tambah ke Keranjang </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 bg-stone-100">
+    <div class="container mx-auto px-4">
+     <div class="max-w-4xl mx-auto text-center">
+      <h3 id="about-title" class="font-playfair text-3xl font-bold text-amber-900 mb-8">Tentang Kami</h3>
+      <div class="bg-white rounded-3xl p-8 shadow-lg">
+       <p class="text-lg text-amber-700 leading-relaxed mb-6">PUSPITA STORE adalah destinasi fashion terpercaya untuk wanita modern yang mengutamakan gaya elegan dan natural. Kami menghadirkan koleksi pakaian berkualitas premium dengan desain feminim dan profesional.</p>
+       <p class="text-lg text-amber-700 leading-relaxed">Dengan komitmen memberikan harga ekonomis tanpa mengorbankan kualitas, kami telah melayani ribuan pelanggan yang puas dengan produk-produk pilihan terbaik kami.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials -->
+   <section id="testimonial" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+     <div class="text-center mb-16">
+      <h3 id="testimonial-title" class="font-playfair text-3xl font-bold text-amber-900 mb-4">Testimoni Pelanggan</h3>
+      <p class="text-amber-700 text-lg">Apa kata pelanggan tentang kami</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Testimonial 1 -->
+      <div class="bg-stone-50 rounded-2xl p-6 shadow-lg">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white font-bold">
+         S
+        </div>
+        <div class="ml-4">
+         <h4 class="font-semibold text-amber-900">Sari Dewi</h4>
+         <div class="text-yellow-500">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-amber-700 italic">"Kualitas bahan sangat bagus dan modelnya elegan. Cocok untuk acara formal maupun casual. Pelayanan juga ramah!"</p>
+      </div><!-- Testimonial 2 -->
+      <div class="bg-stone-50 rounded-2xl p-6 shadow-lg">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white font-bold">
+         M
+        </div>
+        <div class="ml-4">
+         <h4 class="font-semibold text-amber-900">Maya Putri</h4>
+         <div class="text-yellow-500">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-amber-700 italic">"Harga terjangkau tapi kualitasnya premium. Gamis yang saya beli sangat nyaman dipakai dan awet. Recommended!"</p>
+      </div><!-- Testimonial 3 -->
+      <div class="bg-stone-50 rounded-2xl p-6 shadow-lg">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white font-bold">
+         A
+        </div>
+        <div class="ml-4">
+         <h4 class="font-semibold text-amber-900">Andi Lestari</h4>
+         <div class="text-yellow-500">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-amber-700 italic">"Pengiriman cepat dan packaging rapi. Produknya sesuai dengan foto. Pasti akan order lagi!"</p>
+      </div><!-- Testimonial 4 -->
+      <div class="bg-stone-50 rounded-2xl p-6 shadow-lg">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white font-bold">
+         R
+        </div>
+        <div class="ml-4">
+         <h4 class="font-semibold text-amber-900">Rina Sari</h4>
+         <div class="text-yellow-500">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-amber-700 italic">"Desainnya cantik dan feminim. Cocok banget untuk wanita karir seperti saya. Terima kasih Puspita Store!"</p>
+      </div><!-- Testimonial 5 -->
+      <div class="bg-stone-50 rounded-2xl p-6 shadow-lg">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white font-bold">
+         L
+        </div>
+        <div class="ml-4">
+         <h4 class="font-semibold text-amber-900">Lisa Maharani</h4>
+         <div class="text-yellow-500">
+          ⭐⭐⭐⭐⭐
+         </div>
+        </div>
+       </div>
+       <p class="text-amber-700 italic">"Sudah langganan di sini. Selalu puas dengan kualitas dan pelayanannya. Highly recommended untuk semua wanita!"</p>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- Footer -->
+  <footer id="contact" class="bg-amber-900 text-white py-16">
+   <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12"><!-- Contact Info -->
+     <div>
+      <h4 class="font-playfair text-2xl font-bold mb-6">Kontak Kami</h4>
+      <div class="space-y-4"><a href="https://wa.me/6282257995188" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-3 hover:text-amber-200 transition-colors">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+        </svg><span>082257995188</span> </a>
+       <div class="flex items-center space-x-3">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+        </svg><span>Indonesia</span>
+       </div>
+      </div>
+     </div><!-- Social Media -->
+     <div>
+      <h4 class="font-playfair text-2xl font-bold mb-6">Ikuti Kami</h4>
+      <div class="flex space-x-4"><a href="#" class="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+        </svg></a> <a href="#" class="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z" />
+        </svg></a> <a href="#" class="w-10 h-10 bg-amber-700 rounded-full flex items-center justify-center hover:bg-amber-600 transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg></a>
+      </div>
+     </div><!-- Newsletter -->
+     <div>
+      <h4 id="newsletter-title" class="font-playfair text-2xl font-bold mb-6">Berlangganan Newsletter</h4>
+      <p class="text-amber-200 mb-4">Dapatkan info promo dan koleksi terbaru</p>
+      <form class="space-y-3" onsubmit="handleNewsletter(event)"><input type="email" placeholder="Email Anda" class="w-full px-4 py-3 rounded-full text-amber-900 focus:outline-none focus:ring-2 focus:ring-amber-300" required> <button type="submit" class="w-full bg-amber-600 text-white py-3 rounded-full hover:bg-amber-700 transition-colors"> Berlangganan </button>
+      </form>
+     </div>
+    </div>
+    <div class="border-t border-amber-700 mt-12 pt-8 text-center">
+     <p class="text-amber-200">© 2024 PUSPITA STORE. All rights reserved.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            store_name: "PUSPITA STORE",
+            hero_tagline: "Harga Ekonomis Kualitas Luar Biasa",
+            cta_button_text: "Belanja Sekarang",
+            promo_text: "Sale 25%",
+            about_title: "Tentang Kami",
+            testimonial_title: "Testimoni Pelanggan",
+            newsletter_title: "Berlangganan Newsletter",
+            background_color: "#fafaf9",
+            surface_color: "#ffffff",
+            text_color: "#92400e",
+            primary_action_color: "#d97706",
+            secondary_action_color: "#f59e0b",
+            font_family: "Playfair Display",
+            font_size: 16
+        };
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Close mobile menu when clicking on links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Newsletter subscription
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            // Create success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'bg-green-500 text-white p-3 rounded-full text-center mt-3';
+            successDiv.textContent = 'Terima kasih! Anda telah berlangganan newsletter kami.';
+            
+            // Replace form with success message
+            event.target.parentNode.replaceChild(successDiv, event.target);
+            
+            // Remove success message after 3 seconds and restore form
+            setTimeout(() => {
+                location.reload();
+            }, 3000);
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Element SDK implementation
+        async function onConfigChange(config) {
+            const storeNameEl = document.getElementById('store-name');
+            const heroTaglineEl = document.getElementById('hero-tagline');
+            const ctaButtonEl = document.getElementById('cta-button');
+            const promoTextEl = document.getElementById('promo-text');
+            const aboutTitleEl = document.getElementById('about-title');
+            const testimonialTitleEl = document.getElementById('testimonial-title');
+            const newsletterTitleEl = document.getElementById('newsletter-title');
+
+            // Update text content
+            if (storeNameEl) storeNameEl.textContent = config.store_name || defaultConfig.store_name;
+            if (heroTaglineEl) heroTaglineEl.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+            if (ctaButtonEl) ctaButtonEl.textContent = config.cta_button_text || defaultConfig.cta_button_text;
+            if (promoTextEl) promoTextEl.textContent = config.promo_text || defaultConfig.promo_text;
+            if (aboutTitleEl) aboutTitleEl.textContent = config.about_title || defaultConfig.about_title;
+            if (testimonialTitleEl) testimonialTitleEl.textContent = config.testimonial_title || defaultConfig.testimonial_title;
+            if (newsletterTitleEl) newsletterTitleEl.textContent = config.newsletter_title || defaultConfig.newsletter_title;
+
+            // Apply colors
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+            document.body.style.backgroundColor = backgroundColor;
+            
+            // Update surface colors
+            document.querySelectorAll('.bg-white').forEach(el => {
+                el.style.backgroundColor = surfaceColor;
+            });
+
+            // Update text colors
+            document.querySelectorAll('.text-amber-900, .text-amber-700, .text-amber-800').forEach(el => {
+                el.style.color = textColor;
+            });
+
+            // Update primary action colors
+            document.querySelectorAll('.bg-amber-600, .bg-gradient-to-r').forEach(el => {
+                el.style.backgroundColor = primaryActionColor;
+            });
+
+            // Update secondary action colors
+            document.querySelectorAll('.bg-amber-700').forEach(el => {
+                el.style.backgroundColor = secondaryActionColor;
+            });
+
+            // Apply font
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseFontStack = 'serif';
+            document.querySelectorAll('.font-playfair, h1, h2, h3, h4').forEach(el => {
+                el.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            });
+
+            // Apply font size
+            const baseSize = config.font_size || defaultConfig.font_size;
+            document.documentElement.style.fontSize = `${baseSize}px`;
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                            set: (value) => {
+                                config.secondary_action_color = value;
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["store_name", config.store_name || defaultConfig.store_name],
+                    ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+                    ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text],
+                    ["promo_text", config.promo_text || defaultConfig.promo_text],
+                    ["about_title", config.about_title || defaultConfig.about_title],
+                    ["testimonial_title", config.testimonial_title || defaultConfig.testimonial_title],
+                    ["newsletter_title", config.newsletter_title || defaultConfig.newsletter_title]
+                ])
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99787e3e145ca5b9',t:'MTc2MTk2OTcxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
